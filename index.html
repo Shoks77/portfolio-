@@ -3061,6 +3061,7 @@
       <div class="logo-cell" title="L'Oréal Groupe" style="background:#000;"><a href="https://www.loreal.com/en/consumer-products-division/" target="_blank" rel="noopener noreferrer" class="logo-link"><img src="media/img-cgdlfc-2oj.jpg" alt="L'Oréal Groupe"></a></div>
       <div class="logo-cell" title="L'Oréal Paris" style="background:#fff;"><a href="https://www.lorealparisusa.com/" target="_blank" rel="noopener noreferrer" class="logo-link"><img src="media/logo-loreal-paris.png" alt="L'Oréal Paris"></a></div>
       <div class="logo-cell" title="Figma" style="background:#fff;"><a href="https://www.figma.com/" target="_blank" rel="noopener noreferrer" class="logo-link"><img src="media/logo-figma.png" alt="Figma"></a></div>
+      <div class="logo-cell" title="TOKYO自民党" style="background:#fff;"><img src="media/logo-tokyo-ldp.png" alt="TOKYO自民党"></div>
       <div class="logo-cell" title="Ishii Clinic Beauty Lab"><a href="https://dr-ishiiselectusa.com/" target="_blank" rel="noopener noreferrer" class="logo-link"><img src="media/img-1n22gol-3xv.jpg" alt="Ishii Clinic Beauty Lab"></a></div>
       <div class="logo-cell" title="HUMAN X" style="background:#2a2ae0;"><a href="https://www.humanx.co/" target="_blank" rel="noopener noreferrer" class="logo-link"><img src="media/img-1are7tr-31v.jpg" alt="HUMAN X"></a></div>
       <div class="logo-cell" title="The George Washington University"><a href="https://business.gwu.edu/" target="_blank" rel="noopener noreferrer" class="logo-link"><img src="media/img-31bv8m-3e6.png" alt="The George Washington University"></a></div>
@@ -6108,6 +6109,14 @@
 </style>
 <style>
  @media (max-width: 760px){ html[lang="ja"] .tagline.tag-go .tw{ animation-delay: calc(var(--w) * 22ms); } }
+</style>
+<style>
+ /* Logo tiles: the heavy shadow was being clipped by the marquee track into a grey band.
+    Use a hairline edge and a short, soft contact shadow, and give the track room so nothing gets cut. */
+ .marquee-track{ padding-block: 14px; }
+ .logo-cell{ box-shadow: 0 0 0 1px rgba(27,23,20,.08), 0 1px 2px rgba(27,23,20,.06), 0 6px 14px -8px rgba(27,23,20,.18); }
+ .logo-cell:hover{ box-shadow: 0 0 0 1px rgba(27,23,20,.1), 0 2px 4px rgba(27,23,20,.08), 0 10px 20px -10px rgba(27,23,20,.24); }
+ [data-theme="dark"] .logo-cell{ box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 6px 14px -8px rgba(0,0,0,.5); }
 </style>
 </body>
 </html>
