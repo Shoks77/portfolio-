@@ -261,6 +261,8 @@
  .topnav-btn svg{ width: 13px; height: 13px; display: block; }
  .topnav-btn.linkedin svg{ fill: #f4f1ea; }
  .topnav-btn.github svg{ fill: #f4f1ea; }
+ .topnav-btn.x svg{ fill: currentColor; }
+ html[data-theme="light"] .topbar .topnav-btn.x svg{ fill: #1b1714; }
  .topnav-btn:hover{ transform: translateY(-1px); opacity: .82; }
 
  @media (max-width: 600px){
@@ -2375,8 +2377,8 @@
     <a href="#recent-role" class="nav-link">Recent Role</a>
     <span class="topnav-social">
       <button type="button" class="lang-toggle" id="langToggle" aria-label="日本語に切り替え"><span data-l="en">EN</span><span data-l="ja">日本語</span></button>
-      <a class="topnav-btn github" href="https://github.com/shoks77" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.11.79-.25.79-.55v-1.94c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.41-2.7 5.38-5.26 5.67.42.36.79 1.07.79 2.16v3.2c0 .3.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+      <a class="topnav-btn x" href="https://x.com/shokismarketer" target="_blank" rel="noopener noreferrer" aria-label="X (@shokismarketer)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
       </a>
       <a class="topnav-btn linkedin" href="https://www.linkedin.com/in/shoki-sakuma/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S.02 4.88.02 3.5C.02 2.12 1.13 1 2.5 1s2.48 1.12 2.48 2.5zM.25 8h4.5v14H.25V8zm7.5 0h4.31v1.92h.06c.6-1.14 2.07-2.34 4.26-2.34 4.56 0 5.4 3 5.4 6.9V22h-4.5v-6.62c0-1.58-.03-3.6-2.2-3.6-2.2 0-2.54 1.72-2.54 3.49V22h-4.5V8z"/></svg>
@@ -2518,7 +2520,7 @@
 
     <div class="hero-row">
       <p class="tagline" id="heroTagline" data-typed>
-        <span class="tag-txt" id="tagTxt"></span><span class="tag-caret" aria-hidden="true"></span>
+        <span class="tag-live"><span class="tag-txt" id="tagTxt"></span><span class="tag-caret" aria-hidden="true"></span></span>
         <span class="tag-src" hidden>I work where <em>business strategy</em>, <em>product</em>, and <em>brand</em> meet. Based between New York and Tokyo, I turn research into things people actually use.</span>
       </p>
     </div>
@@ -4833,7 +4835,7 @@
   for (i = 0; i < pairs.length; i++) pairs[i][0].innerHTML = pairs[i][j];
   for (i = 0; i < tnodes.length; i++) tnodes[i][0].nodeValue = tnodes[i][j];
   var tt = document.getElementById("tagTxt"), src = document.querySelector("#heroTagline .tag-src");
-  if (tt && src && tt.textContent.length && document.querySelector("#heroTagline .tag-caret.done")) tt.innerHTML = src.innerHTML;
+  if (tt && src && tt.textContent.length && document.querySelector("#heroTagline .tag-caret.done")) { tt.innerHTML = src.innerHTML; if (window.__tagSplit && window.matchMedia('(max-width: 760px)').matches) window.__tagSplit(); }
   document.documentElement.lang = lang;
   document.documentElement.setAttribute("data-lang", lang);
   document.title = TITLE[lang];
@@ -4860,6 +4862,37 @@
  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  function settle(){ host.innerHTML = full; if (caret) caret.classList.add('done'); }
  if (still){ settle(); return; }
+ // Phone: lay the full sentence out at its final size from the start, then let the words surface —
+ // typing on a narrow screen kept adding lines, so the block grew while you read it.
+ var PHONE = window.matchMedia && window.matchMedia('(max-width: 760px)').matches;
+ if (PHONE){
+  // Split into word spans. Japanese has no spaces, so segment it into words (or characters as a fallback).
+  var seg = (window.Intl && Intl.Segmenter) ? new Intl.Segmenter(document.documentElement.lang === 'ja' ? 'ja' : 'en', { granularity: 'word' }) : null;
+  function pieces(t){
+   if (!/[\u3040-\u30ff\u3400-\u9fff]/.test(t)) return t.split(/(\s+)/);
+   if (seg) return Array.from(seg.segment(t), function(s){ return s.segment; });
+   return t.split('');
+  }
+  window.__tagSplit = function(){
+   var wrap = document.createElement('div'); wrap.innerHTML = src.innerHTML; var wi = 0;
+   (function split(node){
+    [].slice.call(node.childNodes).forEach(function(c){
+     if (c.nodeType === 3){
+      var frag = document.createDocumentFragment();
+      pieces(c.nodeValue).forEach(function(part){
+      if (!part) return;
+      if (/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(part)); return; }
+      var s = document.createElement('span'); s.className = 'tw'; s.style.setProperty('--w', Math.min(wi++, 60)); s.textContent = part; frag.appendChild(s);
+      });
+      node.replaceChild(frag, c);
+     } else if (c.nodeType === 1) split(c);
+    });
+   })(wrap);
+   host.innerHTML = wrap.innerHTML;
+  };
+  window.__tagSplit();
+  if (caret) caret.classList.add('done');
+ }
 
  // Walk the markup so <em> tags survive the reveal
  var tmp = document.createElement('div'); tmp.innerHTML = full;
@@ -4897,7 +4930,7 @@
   if (i >= steps.length){ clearInterval(timer); settle(); return; }
   render(i++);
  }
- function start(){ if (timer) return; timer = setInterval(tick, 17); }
+ function start(){ if (PHONE){ p.classList.add('tag-go'); return; } if (timer) return; timer = setInterval(tick, 17); }
 
  var sp = document.getElementById('splash');
  if (sp && !window.__splashDone){
@@ -6057,6 +6090,24 @@
  /* Japanese greeting is a full sentence, not three words — set it at heading size, not display size */
  html[lang="ja"] #about .about-bento p.ab-big{ font-size: clamp(22px, 2.1vw, 28px); line-height: 1.45; letter-spacing: .02em; font-weight: 500; }
  @media (max-width: 900px){ html[lang="ja"] #about .about-bento p.ab-big{ font-size: clamp(19px, 5.2vw, 23px); } }
+</style>
+<style>
+ @media (max-width: 760px){
+  .tagline[data-typed]{ min-height: 0; }
+  .tagline .tw{ display: inline-block; opacity: 0; transform: translateY(.35em); filter: blur(4px); }
+  .tagline.tag-go .tw{ animation: tw-in .7s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--w) * 38ms); }
+ }
+ @keyframes tw-in{ to{ opacity: 1; transform: none; filter: blur(0); } }
+</style>
+<style>
+ /* The finished sentence holds the space from the first frame (invisible), and the animated copy
+    sits on top of it — so the hero, and the photo behind it, never change size while the words appear. */
+ .tagline[data-typed]{ position: relative; min-height: 0 !important; }
+ .tagline[data-typed] .tag-src[hidden]{ display: inline !important; visibility: hidden; }
+ .tagline[data-typed] .tag-live{ position: absolute; inset: 0; }
+</style>
+<style>
+ @media (max-width: 760px){ html[lang="ja"] .tagline.tag-go .tw{ animation-delay: calc(var(--w) * 22ms); } }
 </style>
 </body>
 </html>
